@@ -1,0 +1,17 @@
+{
+	"files.associations": {
+		"*.css": "tailwindcss"
+	},
+
+	"editor.formatOnSave": true,
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"editor.codeActionsOnSave": {
+		"source.fixAll": "always",
+		"source.fixAll.eslint": "always"
+	},
+	"[svelte]": {
+		"editor.defaultFormatter": "svelte.svelte-vscode"
+	},
+	"eslint.validate": ["javascript", "typescript", "svelte"],
+	"eslint.format.enable": false
+}
