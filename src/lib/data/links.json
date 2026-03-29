@@ -1,0 +1,77 @@
+[
+	{
+		"category": "Docs",
+		"items": [
+			{
+				"title": "Svelte",
+				"desc": "Modern frontend framework",
+				"url": "https://svelte.dev/"
+			},
+			{
+				"title": "Tailwind CSS",
+				"desc": "Utility-first CSS framework",
+				"url": "https://tailwindcss.com/"
+			},
+			{
+				"title": "Vite",
+				"desc": "Modern and fast web build tool",
+				"url": "https://vite.dev/"
+			}
+		]
+	},
+	{
+		"category": "Tools",
+		"items": [
+			{
+				"title": "Code Beauty",
+				"desc": "Code Formatter, JSON Beautifier, XML Viewer and more",
+				"url": "https://codebeautify.org/"
+			},
+			{
+				"title": "Netlify",
+				"desc": "Simple web deployment and hosting platform",
+				"url": "https://netlify.com/"
+			},
+			{
+				"title": "FreeConvert",
+				"desc": "Files converter",
+				"url": "https://freeconvert.com/"
+			}
+		]
+	},
+	{
+		"category": "Wiki",
+		"items": [
+			{
+				"title": "W3 Schools",
+				"desc": "Website to learn code and computer science",
+				"url": "https://www.w3schools.com/"
+			},
+			{
+				"title": "Developer Roadmaps",
+				"desc": "Community roadmap for developers",
+				"url": "https://roadmap.sh/"
+			},
+			{
+				"title": "GitHub LICENSE",
+				"desc": "Open-source GitHub LICENSE",
+				"url": "https://choosealicense.com/"
+			}
+		]
+	},
+	{
+		"category": "Repositories",
+		"items": [
+			{
+				"title": "catc0de1",
+				"desc": "This project author's GitHub profile",
+				"url": "https://github.com/catc0de1"
+			},
+			{
+				"title": "README template",
+				"desc": "Best repository README template",
+				"url": "https://github.com/othneildrew/Best-README-Template"
+			}
+		]
+	}
+]
