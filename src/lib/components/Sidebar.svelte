@@ -1,17 +1,19 @@
 <script lang="ts">
 	import type { Category } from '$lib/data/links.interface';
 
+	interface Props {
+		displayCategories: Category[];
+		categoryIndex: number;
+		activeArea: 'links' | 'categories';
+		navElement: HTMLElement | null;
+	}
+
 	let {
 		displayCategories,
 		categoryIndex = $bindable(),
 		activeArea = $bindable(),
 		navElement = $bindable()
-	}: {
-		displayCategories: Category[];
-		categoryIndex: number;
-		activeArea: 'links' | 'categories';
-		navElement: HTMLElement | null;
-	} = $props();
+	}: Props = $props();
 </script>
 
 <aside
