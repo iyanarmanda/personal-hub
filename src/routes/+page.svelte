@@ -42,6 +42,9 @@
 	let isModalOpen = $state(false);
 	let editableData = $state<Category[]>([]);
 
+	let modalPos = $state({ cat: 0, item: 0, field: 0 });
+	let isTypingInModal = $state(false);
+
 	let filteredLinks = $derived(
 		activeCategory?.items.filter((item) =>
 			item.title.toLowerCase().includes(searchQuery.toLowerCase())
@@ -126,11 +129,16 @@
 	}
 
 	function handleKeyDown(e: KeyboardEvent) {
+		const target = e.target as HTMLElement;
+		isTypingInModal = isModalOpen && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA');
+
 		handleNavigation({
 			e,
 			states: {
 				isModalOpen,
 				isInputFocused,
+				isTypingInModal,
+				modalPos,
 				activeArea,
 				categoryIndex,
 				focusedIndex,
@@ -143,6 +151,19 @@
 				setActiveArea: (v) => (activeArea = v),
 				setCategoryIndex: (v) => (categoryIndex = v),
 				setFocusedIndex: (v) => (focusedIndex = v),
+				setModalPos: (pos) => {
+					const catIdx = Math.max(0, Math.min(pos.cat, data.linksData.length - 1));
+					const itemIdx = Math.max(
+						0,
+						Math.min(pos.item, editableData[catIdx]?.items.length - 1 || 0)
+					);
+					modalPos = { cat: catIdx, item: itemIdx, field: pos.field };
+				},
+				enterEditMode: () => {
+					const id = `input-${modalPos.cat}-${modalPos.item}-${modalPos.field}`;
+					document.getElementById(id)?.focus();
+				},
+				saveChanges: () => saveChanges(),
 				focusSearch: () => inputElement?.focus(),
 				blurSearch: () => inputElement?.blur(),
 				copyUrl: (url) => copyToClipboard(url)
@@ -197,4 +218,4 @@
 	</main>
 </div>
 
-<EditModal bind:isModalOpen bind:editableData onSave={saveChanges} />
+<EditModal bind:isModalOpen bind:editableData {modalPos} onSave={saveChanges} {isTypingInModal} />
