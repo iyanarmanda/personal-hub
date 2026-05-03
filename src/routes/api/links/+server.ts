@@ -8,7 +8,7 @@ export const POST: RequestHandler = async ({ request }) => {
 	try {
 		const { newData } = await request.json();
 
-		const filePath = path.resolve('src/lib/data/links.json');
+		const filePath = path.resolve('data/links.json');
 
 		fs.writeFileSync(filePath, JSON.stringify(newData, null, 2), 'utf-8');
 
