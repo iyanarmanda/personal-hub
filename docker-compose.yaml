@@ -12,8 +12,11 @@ services:
       - NODE_ENV=production
       - PORT=5678
     volumes:
-      - ./data:/app/data
+      - hub_data:/app/data
     deploy:
       resources:
         limits:
-          memory: 128M
+          memory: 192M
+
+volumes:
+  hub_data:
